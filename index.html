@@ -137,7 +137,7 @@ body.started #snd{opacity:1}
  <svg class="deco" data-s=".3" data-r="5" style="right:-6%;top:10%;width:48vw;max-width:280px" aria-hidden="true"><use href="#cloud"/></svg>
  <svg class="deco front" data-s="-.6" data-r="50" style="right:-2%;bottom:12%;width:clamp(64px,18vw,140px)" aria-hidden="true"><use href="#mari"/></svg>
  <svg class="deco front" data-s="-.45" data-r="40" style="left:1%;top:8%;width:clamp(50px,14vw,110px)" aria-hidden="true"><use href="#hib"/></svg>
- <div class="panel par"><div class="frame"><img src="events.webp" loading="lazy" alt="Events. Ashirvaad & Aiburobhat, 15th February 2 PM. Sangeet, 15th February 7 PM. Haldi, 16th February 11 AM. Wedding, 16th February 8 PM."></div></div>
+ <div class="panel par"><div class="frame"><img src="events.webp" loading="lazy" alt="Events. Ashirvaad & Aiburobhat, 15th February 1 PM. Sangeet, 15th February 7 PM. Haldi, 16th February 11 AM. Wedding, 16th February 8 PM."></div></div>
 </section>
 
 <section id="venue">
@@ -241,8 +241,8 @@ const bless=()=>{rain(70);$('#invHint').textContent='Tap again for more!'};
 $('#inv').addEventListener('click',bless);$('#inv').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();bless()}});
 
 // one calendar entry for the whole wedding
-const details='Ashirvaad & Aiburobhat: Sat 15 Feb, 2 PM\nSangeet: Sat 15 Feb, 7 PM\nHaldi: Sun 16 Feb, 11 AM\nWedding: Sun 16 Feb, 8 PM';
-$('#cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Asmita & Sukanta\'s Wedding')+'&dates=20270215T083000Z/20270216T183000Z&location='+encodeURIComponent('Aaheli Resort, Barrackpore-Kalyani Expy, Shibdaspur, Bijna, West Bengal 743166')+'&details='+encodeURIComponent(details);
+const details='Ashirvaad & Aiburobhat: Mon 15 Feb, 1 PM\nSangeet: Mon 15 Feb, 7 PM\nHaldi: Tue 16 Feb, 11 AM\nWedding: Tue 16 Feb, 8 PM';
+$('#cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Asmita & Sukanta\'s Wedding')+'&dates=20270215T073000Z/20270216T183000Z&location='+encodeURIComponent('Aaheli Resort, Barrackpore-Kalyani Expy, Shibdaspur, Bijna, West Bengal 743166')+'&details='+encodeURIComponent(details);
 
 // finale: garland exchange with a soft ulu, plays once when it comes into view
 let finaleOn=false;
