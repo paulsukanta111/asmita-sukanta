@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Asmita & Sukanta's Wedding</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Asmita & Sukanta's Wedding – 15–16 Feb 2027">
+<meta property="og:description" content="শুভ বিবাহ · Aaheli Resort, Bijna, West Bengal">
+<meta property="og:image" content="https://paulsukanta111.github.io/asmita-sukanta/thumb.jpg"><meta property="og:url" content="https://paulsukanta111.github.io/asmita-sukanta/"><meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Lora:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#8fd0ea,#10243a);--dot:light-dark(#6fbcdc,#1b3756);
+ --paper:#f6ebc8;--red:#c62828;--gold:#f2b705;--ink:#1a1a1a;
+ --head:"Lora",Georgia,serif;--cap:"Comic Neue","Comic Sans MS",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{--u:min(1vw,.5625svh);margin:0;color:var(--ink);font:max(17px,4.4*var(--u))/1.5 var(--head);overflow-x:clip;background:var(--sky)}
+body.locked{overflow:hidden;height:100svh}
+img,video{display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@keyframes bob{50%{translate:0 -5px}}
+
+/* slow halftone layer behind everything */
+#dots{position:fixed;inset:-20px 0;z-index:-1;pointer-events:none;background:radial-gradient(var(--dot) 1.6px,transparent 1.8px) 0 0/14px 14px;will-change:transform}
+
+/* scenes */
+section{position:relative;display:grid;place-items:center;align-content:center;gap:max(30px,7*var(--u));padding:5svh 8px;overflow:clip}
+.panel{position:relative;z-index:2;width:min(94vw,calc(100svh*.5625 - 8px));border:max(4px,var(--u)) solid var(--ink);background:var(--paper);box-shadow:7px 7px 0 var(--ink);will-change:transform}
+.panel.v{width:min(94vw,calc(100svh*.5625 - 8px))}
+.frame{overflow:hidden;aspect-ratio:9/16}
+.v .frame{aspect-ratio:9/16;background:var(--ink)}
+.frame img,.frame video{width:100%;height:100%;object-fit:cover;will-change:transform}
+.frame img{scale:1.14}
+.panel::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.14;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* hero: the opening film stays put while the page glides over it */
+#hero{min-height:0;height:165svh;display:block;place-items:normal;align-content:normal;padding:0;overflow:visible}
+#hero .stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;transition:transform 1.4s cubic-bezier(.22,1,.36,1)}
+body:not(.started) #hero .stage{transform:scale(1.25)}
+#hero .panel{width:min(100vw,calc(100svh*.5625));border:0;box-shadow:none;will-change:transform,border-radius;overflow:hidden}
+#hero .frame{aspect-ratio:auto;height:100svh}
+#cue{position:absolute;left:50%;bottom:14px;translate:-50% 0;z-index:3;width:30px;animation:bob 1.4s ease-in-out infinite}
+#invite{margin-top:-50svh;z-index:3;padding-top:0}
+
+/* decor layers */
+.deco{position:absolute;z-index:1;pointer-events:none;will-change:transform}
+.deco.front{z-index:4}
+
+/* bubbles */
+.hint{position:absolute;z-index:3;left:50%;bottom:calc(-5*var(--u));translate:-50% 0;font:700 max(15px,3.9*var(--u))/1.2 var(--cap);background:#fff;border:3px solid var(--ink);border-radius:999px;padding:.45em .95em;box-shadow:3px 3px 0 var(--ink);animation:bob 1.8s ease-in-out infinite;pointer-events:none;white-space:nowrap}
+.bubble{position:relative;z-index:3;display:inline-flex;align-items:center;min-height:max(52px,13*var(--u));font:700 max(19px,4.9*var(--u))/1.2 var(--cap);background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:.5em 1.35em;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--ink);white-space:nowrap}
+.bubble::after{content:"";position:absolute;left:26px;bottom:-15px;width:18px;height:16px;background:var(--red);border:3px solid var(--ink);border-top:0;border-left:0;clip-path:polygon(0 0,100% 0,0 100%);transform:skewX(-20deg)}
+.bubble:active{translate:2px 2px;box-shadow:1px 1px 0 var(--ink)}
+.small{font:700 max(15px,3.9*var(--u))/1.3 var(--cap);color:light-dark(#1a1a1a,#f6ebc8);text-align:center;margin:-16px 0 0;z-index:3}
+#replay{z-index:3;border:0;background:none;color:light-dark(#1a1a1a,#f6ebc8);font:700 max(15px,3.9*var(--u)) var(--cap);text-decoration:underline;cursor:pointer;min-height:max(44px,11*var(--u));margin-top:-20px}
+#finale{padding-bottom:14svh}
+
+/* cover */
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;perspective:1800px;
+ background:var(--sky) radial-gradient(var(--dot) 1.6px,transparent 1.8px) 0 0/14px 14px;transition:opacity .6s .5s}
+#book{width:min(90vw,calc((100svh - 60px)*.72));background:var(--paper);border:5px solid var(--ink);box-shadow:12px 12px 0 var(--ink);transition:transform 1.1s cubic-bezier(.65,0,.35,1),opacity .7s .35s;padding:12px;position:relative;cursor:pointer}
+#book .art{border:3px solid var(--ink);overflow:hidden}
+#book .art img{width:100%;aspect-ratio:3/4;object-fit:cover}
+#open{position:absolute;right:-6px;bottom:18%;animation:bob 1.6s ease-in-out infinite}
+#open::after{left:auto;right:30px;transform:skewX(20deg) scaleX(-1)}
+#gate.opening #book{transform:scale(1.6);opacity:0}
+#gate.opening{opacity:0;pointer-events:none}
+
+/* music button */
+#snd{position:fixed;z-index:40;top:calc(12px + env(safe-area-inset-top));right:12px;width:max(48px,12*var(--u));height:max(48px,12*var(--u));border-radius:50%;background:var(--paper);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;opacity:0;transition:opacity .4s}
+body.started #snd{opacity:1}
+#snd svg{width:26px}
+#snd.play svg{animation:spin 6s linear infinite}
+#snd:not(.play)::after{content:"";position:absolute;width:34px;height:3px;background:var(--red);rotate:-45deg;border-radius:2px}
+@keyframes spin{to{rotate:360deg}}
+
+/* petals */
+#petals,#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#petals{z-index:20}#fx{z-index:45}
+#petals i{position:absolute;top:-30px;width:14px;height:10px;border-radius:70% 0 70% 0;border:1.5px solid var(--ink);animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+#fx i{position:absolute;display:block;width:16px;height:12px;border-radius:70% 0 70% 0;border:1.5px solid var(--ink);will-change:transform,opacity}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#petals{display:none}}
+</style>
+</head>
+<body class="locked">
+<div id="dots" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="hib" viewBox="0 0 100 100"><g stroke="#1a1a1a" stroke-width="3" fill="#e8442e"><path d="M50 50C70 40 80 15 62 8 52 4 46 18 50 50z"/><path d="M50 50C70 40 80 15 62 8 52 4 46 18 50 50z" transform="rotate(72 50 50)"/><path d="M50 50C70 40 80 15 62 8 52 4 46 18 50 50z" transform="rotate(144 50 50)"/><path d="M50 50C70 40 80 15 62 8 52 4 46 18 50 50z" transform="rotate(216 50 50)"/><path d="M50 50C70 40 80 15 62 8 52 4 46 18 50 50z" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="6" fill="#f2b705" stroke="#1a1a1a" stroke-width="2"/></symbol>
+ <symbol id="lamp" viewBox="0 0 60 220"><path d="M30 0v126" stroke="#1a1a1a" stroke-width="3"/><g stroke="#1a1a1a" stroke-width="3"><path d="M18 126h24l4 8H14z" fill="#c9a227"/><rect x="12" y="134" width="36" height="52" rx="14" fill="#f6d36b"/><path d="M22 136v48M30 136v48M38 136v48M13 152h34M13 168h34" fill="none" stroke-width="2"/><path d="M16 186h28l-6 10H22z" fill="#c9a227"/><path d="M30 196v8"/></g><circle cx="30" cy="208" r="4" fill="#c62828" stroke="#1a1a1a" stroke-width="2"/></symbol>
+ <symbol id="mari" viewBox="0 0 100 100"><g stroke="#1a1a1a" stroke-width="2.5" fill="#f2a705"><circle cx="50" cy="28" r="16"/><circle cx="72" cy="42" r="16"/><circle cx="66" cy="68" r="16"/><circle cx="34" cy="68" r="16"/><circle cx="28" cy="42" r="16"/></g><circle cx="50" cy="50" r="17" fill="#f28c28" stroke="#1a1a1a" stroke-width="2.5"/></symbol>
+ <symbol id="cloud" viewBox="0 0 160 70"><path d="M20 60c-14 0-18-20-2-24 0-16 22-22 32-10 6-16 34-18 40 0 16-8 34 4 28 18 18 0 18 16 4 16z" fill="#fffaf0" stroke="#1a1a1a" stroke-width="3"/></symbol>
+</svg>
+
+<div id="gate">
+ <div id="book" role="dialog" aria-label="Invitation cover">
+  <div class="art"><img src="cover.webp" alt="Comic illustration: Asmita in a red-bordered white saree and Sukanta in a dhoti and kurta walk along the Kolkata riverfront by Howrah Bridge. Text: শুভ বিবাহ, Asmita & Sukanta, 15–16th Feb 2027."></div>
+  <button id="open" class="bubble" type="button">Tap to open!</button>
+ </div>
+</div>
+
+<button id="snd" type="button" aria-label="Pause music">
+ <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#c62828" stroke="#1a1a1a" stroke-width="3"/><circle cx="20" cy="20" r="9" fill="#f6ebc8" stroke="#1a1a1a" stroke-width="2.5"/><path d="M20 4v7M20 29v7M4 20h7M29 20h7" stroke="#1a1a1a" stroke-width="2.5"/></svg>
+</button>
+<audio id="music" src="tagore-medley.mp3" loop preload="auto"></audio>
+<audio id="ulu" src="ulu.mp3" preload="auto"></audio>
+<div id="petals" aria-hidden="true"></div>
+<div id="fx" aria-hidden="true"></div>
+
+<main>
+<section id="hero" aria-label="Opening">
+ <div class="stage">
+  <div class="panel v" id="heroPanel"><div class="frame"><video id="v1" src="opening.mp4" poster="poster.jpg" playsinline muted preload="auto" aria-label="Animated cover: Asmita and Sukanta stroll along the Kolkata riverfront by Howrah Bridge as petals fall. Text: শুভ বিবাহ, Asmita & Sukanta, 15–16th Feb 2027."></video></div></div>
+  <svg id="cue" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="#1a1a1a" stroke-width="6"/><path d="M5 9l7 7 7-7" stroke="#fff" stroke-width="3"/></svg>
+ </div>
+</section>
+
+<section id="invite">
+ <svg class="deco" data-s=".35" data-r="6" style="left:-4%;top:6%;width:44vw;max-width:260px" aria-hidden="true"><use href="#cloud"/></svg>
+ <svg class="deco front" data-s="-.55" data-r="25" style="right:2%;top:0;width:clamp(50px,13vw,110px)" aria-hidden="true"><use href="#lamp"/></svg>
+ <svg class="deco front" data-s="-.7" data-r="60" style="left:-3%;bottom:16%;width:clamp(70px,20vw,150px)" aria-hidden="true"><use href="#hib"/></svg>
+ <div class="panel par" id="inv" role="button" tabindex="0" aria-label="Shower blessings" style="cursor:pointer">
+  <div class="frame"><img src="invitation.webp" alt="Sri Sri Prajapatayeh Namah. With the blessings of the Almighty and our elders, we request the pleasure of your company at the wedding of Asmita with Sukanta. With best compliments from Amal Kanti Das & Sima Guha Das, Bikash Paul & Rita Paul."></div>
+  <span class="hint" id="invHint">Tap to shower blessings</span>
+ </div>
+</section>
+
+<section id="events">
+ <svg class="deco" data-s=".3" data-r="5" style="right:-6%;top:10%;width:48vw;max-width:280px" aria-hidden="true"><use href="#cloud"/></svg>
+ <svg class="deco front" data-s="-.6" data-r="50" style="right:-2%;bottom:12%;width:clamp(64px,18vw,140px)" aria-hidden="true"><use href="#mari"/></svg>
+ <svg class="deco front" data-s="-.45" data-r="40" style="left:1%;top:8%;width:clamp(50px,14vw,110px)" aria-hidden="true"><use href="#hib"/></svg>
+ <div class="panel par"><div class="frame"><img src="events.webp" loading="lazy" alt="Events. Ashirvaad & Aiburobhat, 15th February 2 PM. Sangeet, 15th February 7 PM. Haldi, 16th February 11 AM. Wedding, 16th February 8 PM."></div></div>
+</section>
+
+<section id="venue">
+ <svg class="deco" data-s=".35" data-r="6" style="left:-8%;top:8%;width:46vw;max-width:270px" aria-hidden="true"><use href="#cloud"/></svg>
+ <svg class="deco front" data-s="-.55" data-r="25" style="left:3%;top:0;width:clamp(50px,13vw,110px)" aria-hidden="true"><use href="#lamp"/></svg>
+ <svg class="deco front" data-s="-.7" data-r="60" style="right:-3%;bottom:20%;width:clamp(70px,20vw,150px)" aria-hidden="true"><use href="#hib"/></svg>
+ <div class="panel par"><div class="frame"><img src="venue.webp" loading="lazy" alt="Venue: Aaheli Resort, Barrackpore – Kalyani Expressway, Shibdaspur, Bijna, West Bengal 743166."></div></div>
+ <a class="bubble par-soft" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Aaheli+Resort%2C+Barrackpore-Kalyani+Expressway%2C+Bijna%2C+West+Bengal+743166">Get directions</a>
+</section>
+
+<section id="finale">
+ <svg class="deco" data-s=".3" data-r="5" style="right:-8%;top:4%;width:48vw;max-width:280px" aria-hidden="true"><use href="#cloud"/></svg>
+ <svg class="deco front" data-s="-.6" data-r="50" style="left:-2%;top:40%;width:clamp(64px,18vw,140px)" aria-hidden="true"><use href="#mari"/></svg>
+ <div class="panel v par" id="finPanel"><div class="frame"><video id="v2" src="finale.mp4" poster="finale-poster.jpg" playsinline muted preload="auto" aria-label="Asmita and Sukanta exchange garlands under a flower mandap, then fireworks light up the night sky and the words You're invited appear."></video></div></div>
+ <a class="bubble" target="_blank" rel="noopener" id="cal">Add to calendar</a>
+ <p class="small">15–16 February 2027 · Aaheli Resort, Bijna</p>
+ <button id="replay" type="button">Watch the video again</button>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const gate=$('#gate'),music=$('#music'),ulu=$('#ulu'),snd=$('#snd'),fx=$('#fx'),v1=$('#v1'),v2=$('#v2');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=(a,b)=>a+Math.random()*(b-a),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+
+// smooth wheel scrolling; phones keep their own native momentum
+let lenis=null;
+if(!reduce&&window.Lenis){lenis=new Lenis({lerp:.085,smoothWheel:true});lenis.stop()}
+
+// music
+const setPlay=on=>{snd.classList.toggle('play',on);snd.setAttribute('aria-label',on?'Pause music':'Play music')};
+music.volume=.6;ulu.volume=.35;
+music.addEventListener('play',()=>setPlay(true));music.addEventListener('pause',()=>setPlay(false));
+snd.addEventListener('click',()=>{if(music.paused)music.play().catch(()=>{});else music.pause()});
+const fadeVol=(to,ms)=>{const from=music.volume,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/ms);music.volume=from+(to-from)*k;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+
+// flower shower
+const cols=['#e8442e','#f2b705','#fffaf0','#f28c28','#c62828'];
+function rain(n=60){if(reduce)return;const w=innerWidth,h=innerHeight;
+ for(let k=0;k<n;k++){const i=document.createElement('i');i.style.cssText=`left:${R(0,w)}px;top:-20px;background:${cols[k%5]}`;fx.append(i);
+  i.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${R(-80,80)}px,${h+60}px) rotate(${R(-540,540)}deg)`,opacity:.2}],{duration:R(2600,4200),delay:R(0,1400),easing:'cubic-bezier(.2,.6,.35,1)',fill:'both'}).onfinish=()=>i.remove()}}
+
+// parallax: positions measured once, transforms only while scrolling
+const hero=$('#hero'),heroPanel=$('#heroPanel'),cue=$('#cue'),dots=$('#dots');
+const pars=[...document.querySelectorAll('.par')].map(el=>({el,img:el.querySelector('.frame img'),c:0}));
+const softs=[...document.querySelectorAll('.par-soft')].map(el=>({el,c:0}));
+const decos=[...document.querySelectorAll('.deco')].map(el=>({el,s:+el.dataset.s,r:+el.dataset.r,c:0}));
+let H=innerHeight,heroLen=1;
+const centre=el=>{let y=0,n=el;while(n){y+=n.offsetTop;n=n.offsetParent}return y+el.offsetHeight/2};
+function measure(){H=innerHeight;heroLen=Math.max(1,hero.offsetHeight-H);
+ pars.forEach(p=>p.c=centre(p.el));softs.forEach(p=>p.c=centre(p.el));decos.forEach(d=>d.c=centre(d.el.parentElement))}
+// zoom transitions: a scene grows into view, holds, then keeps zooming past the camera as the next arrives.
+// Every value eases toward its target each frame ("smart animate"), so motion never jumps.
+const sm=t=>t*t*(3-2*t);
+const st=new Map();
+const ease=(key,target,k=.14)=>{const v=st.has(key)?st.get(key):target;const n=v+(target-v)*k;st.set(key,n);return n};
+function frame(){const y=scrollY,mid=y+H/2;
+ dots.style.transform=`translate3d(0,${-(y*.25%14)}px,0)`;
+ const hp=clamp(y/heroLen,0,1),hs=ease('hs',1+sm(hp)*.35),ho=ease('ho',1-sm(clamp((hp-.2)/.5,0,1)));
+ heroPanel.style.transform=`scale(${hs})`;heroPanel.style.opacity=ho;
+ cue.style.opacity=1-hp*5;
+ pars.forEach((p,n)=>{const d=(p.c-mid)/H;
+  const inn=sm(clamp(d/1.1,0,1)),out=sm(clamp(-d/1.1,0,1));
+  const sc=ease('s'+n,1-inn*.22+out*.2),op=ease('o'+n,1-inn*.55-out*.75),iz=ease('i'+n,1.14+inn*.18-out*.08);
+  p.el.style.transform=`translate3d(0,${d*H*.04}px,0) scale(${sc})`;p.el.style.opacity=op;
+  if(p.img)p.img.style.transform=`scale(${iz/1.14})`});
+ softs.forEach((p,n)=>{const d=(p.c-mid)/H;const inn=sm(clamp(d/1.1,0,1)),out=sm(clamp(-d/1.1,0,1));
+  p.el.style.transform=`scale(${ease('b'+n,1-inn*.3+out*.15)})`;p.el.style.opacity=ease('bo'+n,1-inn*.7-out*.8)});
+ decos.forEach((o,n)=>{const d=(o.c-mid)/H;if(Math.abs(d)<1.8){const z=1+Math.max(0,-d)*.5-Math.max(0,d)*.3;
+  o.el.style.transform=`translate3d(0,${ease('dy'+n,d*H*o.s)}px,0) scale(${ease('dz'+n,z)}) rotate(${d*o.r}deg)`}})}
+const req=()=>{};
+if(!reduce){
+ const tick=t=>{if(lenis)lenis.raf(t);frame();requestAnimationFrame(tick)};requestAnimationFrame(tick);
+ addEventListener('resize',measure);addEventListener('load',measure);
+ measure();frame()}
+
+// open the cover
+$('#book').addEventListener('click',()=>{if(document.body.classList.contains('started'))return;
+ music.play().catch(()=>{});v1.play().catch(()=>{});
+ ulu.muted=true;ulu.play().then(()=>{ulu.pause();ulu.currentTime=0;ulu.muted=false}).catch(()=>{ulu.muted=false});
+ gate.classList.add('opening');document.body.classList.remove('locked');document.body.classList.add('started');
+ lenis&&lenis.start();measure();req();setTimeout(()=>{gate.remove();rain(40)},reduce?0:1400)});
+
+// auto-scroll: hold each page 5 s, then glide to the next; any touch, wheel or key pauses it for 5 s
+const HOLD=5000;let autoT=0;
+const stops=()=>['invite','events','venue','finale'].map(id=>{const e=document.getElementById(id),pn=e.querySelector('.panel')||e;
+ return e.getBoundingClientRect().top+scrollY+pn.offsetTop+(pn.offsetHeight-innerHeight)/2});
+const glide=y=>lenis?lenis.scrollTo(y,{duration:1.8,easing:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}):scrollTo({top:y,behavior:reduce?'auto':'smooth'});
+const next=()=>{const y=stops().find(v=>v>scrollY+innerHeight*.15);if(y==null)return;glide(y);autoT=setTimeout(next,HOLD+1800)};
+let lastIn=0;const plan=d=>{lastIn=Date.now();clearTimeout(autoT);autoT=setTimeout(next,d)};
+// once the finale video ends, bring the calendar button into view
+v2.addEventListener('ended',()=>{if(Date.now()-lastIn>3000)glide(document.documentElement.scrollHeight-innerHeight)});
+$('#book').addEventListener('click',()=>{plan(HOLD+1400);lastIn=0});
+['wheel','touchstart','keydown','pointerdown'].forEach(t=>addEventListener(t,e=>{if(started()&&!e.target.closest('#book'))plan(HOLD)},{passive:true}));
+
+// invitation shower
+const bless=()=>{rain(70);$('#invHint').textContent='Tap again for more!'};
+$('#inv').addEventListener('click',bless);$('#inv').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();bless()}});
+
+// one calendar entry for the whole wedding
+const details='Ashirvaad & Aiburobhat: Sat 15 Feb, 2 PM\nSangeet: Sat 15 Feb, 7 PM\nHaldi: Sun 16 Feb, 11 AM\nWedding: Sun 16 Feb, 8 PM';
+$('#cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Asmita & Sukanta\'s Wedding')+'&dates=20270215T083000Z/20270216T183000Z&location='+encodeURIComponent('Aaheli Resort, Barrackpore-Kalyani Expy, Shibdaspur, Bijna, West Bengal 743166')+'&details='+encodeURIComponent(details);
+
+// finale: garland exchange with a soft ulu, plays once when it comes into view
+let finaleOn=false;
+const playFinale=()=>{v2.currentTime=0;v2.play().catch(()=>{});ulu.currentTime=0;
+ setTimeout(()=>{if(finaleOn){fadeVol(.35,300);ulu.play().catch(()=>{})}},350)};
+ulu.addEventListener('ended',()=>fadeVol(.6,900));
+v2.addEventListener('ended',()=>rain(30));
+$('#replay').addEventListener('click',()=>{finaleOn=true;playFinale()});
+const started=()=>document.body.classList.contains('started');
+new IntersectionObserver(es=>es.forEach(e=>{if(!started())return;
+ if(e.isIntersecting&&!finaleOn){finaleOn=true;playFinale()}else if(!e.isIntersecting&&finaleOn){finaleOn=false;v2.pause();ulu.pause();fadeVol(.6,600)}}),{threshold:.6}).observe(v2);
+new IntersectionObserver(es=>es.forEach(e=>{if(!started())return;if(e.isIntersecting){if(!v1.ended)v1.play().catch(()=>{})}else v1.pause()}),{threshold:.2}).observe(v1);
+
+// gentle falling petals
+if(!reduce)$('#petals').innerHTML=Array.from({length:10},(_,i)=>`<i style="left:${R(0,100)}%;background:${cols[i%5]};--dx:${R(-60,60)}px;--r:${R(-360,360)}deg;animation-duration:${R(11,19)}s;animation-delay:-${R(0,16)}s"></i>`).join('');
+}
+</script>
+
+</body>
+</html>
