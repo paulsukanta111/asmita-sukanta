@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:title" content="Sukanta & Asmita's Reception – 23 Feb 2027">
-<meta property="og:description" content="বধূ বরণ · Egiye Cholo Sangha Club, Melarmath, Agartala · 7 PM onwards">
+<meta property="og:description" content="বধূ বরণ · Bhaat Kapor 18 Feb, Barrackpore · Reception 23 Feb, Agartala">
 <meta property="og:image" content="https://paulsukanta111.github.io/asmita-sukanta/invite-2/thumb.jpg?v=1"><meta property="og:url" content="https://paulsukanta111.github.io/asmita-sukanta/invite-2/"><meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,6 +62,8 @@ body:not(.started) #hero .stage{transform:scale(1.12)}
 #replay{z-index:3;border:0;background:none;color:light-dark(#1a1a1a,#f6ebc8);font:700 max(15px,3.9*var(--u)) var(--cap);text-decoration:underline;cursor:pointer;min-height:max(44px,11*var(--u));margin-top:-20px}
 #end{padding:2svh 8px 16svh;gap:max(26px,6*var(--u))}
 #end .small{margin:0}
+#end .calh{font-size:max(17px,4.4*var(--u));margin-bottom:-10px}
+.cals{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 14px;z-index:3}
 #end #replay{margin-top:-8px}
 
 /* cover */
@@ -130,16 +132,21 @@ body.started #snd{opacity:1}
  <svg class="deco front" data-s="-.55" data-r="25" style="right:2%;top:0;width:clamp(50px,13vw,110px)" aria-hidden="true"><use href="#lamp"/></svg>
  <svg class="deco front" data-s="-.7" data-r="60" style="left:-3%;bottom:16%;width:clamp(70px,20vw,150px)" aria-hidden="true"><use href="#hib"/></svg>
  <div class="panel par" id="inv" role="button" tabindex="0" aria-label="Shower blessings" style="cursor:pointer">
-  <div class="frame"><img src="invitation.webp?v=1" alt="Sri Sri Prajapatayeh Namah. With the blessings of the Almighty and our elders, we request the pleasure of your company at the Reception of Sukanta and Asmita. Best compliments from Bikash Paul & Rita Paul, Amal Kanti Das & Sima Guha Das. Venue: Egiye Cholo Sangha Club, Melarmath, Agartala. 23rd February, 7 PM onwards."></div>
+  <div class="frame"><img src="invitation.webp?v=2" alt="Sri Sri Prajapatayeh Namah. With the blessings of the Almighty and our elders, we request the pleasure of your company at the Reception of Sukanta and Asmita. Best compliments from Bikash Paul & Rita Paul, Amal Kanti Das & Sima Guha Das."></div>
   <span class="hint" id="invHint">Tap to shower blessings</span>
  </div>
 </section>
 
+<section id="events">
+ <svg class="deco" data-s=".3" data-r="5" style="left:-6%;top:10%;width:48vw;max-width:280px" aria-hidden="true"><use href="#cloud"/></svg>
+ <svg class="deco front" data-s="-.6" data-r="50" style="right:-2%;bottom:12%;width:clamp(64px,18vw,140px)" aria-hidden="true"><use href="#hib"/></svg>
+ <div class="panel par" id="evPanel"><div class="frame"><img src="events.webp?v=1" loading="lazy" alt="Events. Bhaat Kapor: Mangaldhara Resort, Barrackpore, West Bengal, 18th Feb 2027, 1 PM. Reception: Egiye Cholo Sangha Club, Melarmath, Agartala, 23rd Feb 2027, 7 PM."></div></div>
+</section>
+
 <section id="end">
- <svg class="deco" data-s=".3" data-r="5" style="right:-8%;top:4%;width:48vw;max-width:280px" aria-hidden="true"><use href="#cloud"/></svg>
- <svg class="deco front" data-s="-.6" data-r="50" style="left:-2%;top:40%;width:clamp(64px,18vw,140px)" aria-hidden="true"><use href="#mari"/></svg>
- <a class="bubble" target="_blank" rel="noopener" id="cal">Add to calendar</a>
- <p class="small">23 February 2027 · 7 PM onwards<br>Egiye Cholo Sangha Club, Melarmath, Agartala</p>
+ <svg class="deco" data-s="-.6" data-r="50" style="left:-4%;top:62%;width:clamp(64px,18vw,140px)" aria-hidden="true"><use href="#mari"/></svg>
+ <p class="small calh">Add to calendar</p>
+ <div class="cals"><a class="bubble" target="_blank" rel="noopener" id="calBK">Bhaat Kapor</a><a class="bubble" target="_blank" rel="noopener" id="calRC">Reception</a></div>
  <button id="replay" type="button">Watch the video again</button>
 </section>
 </main>
@@ -207,8 +214,8 @@ $('#book').addEventListener('click',()=>{if(document.body.classList.contains('st
 
 // auto-scroll: hold each page 5 s, then glide to the next; any touch, wheel or key pauses it for 5 s
 const HOLD=5000;let autoT=0;
-const inv=$('#invite'),invPn=$('#inv');
-const stops=()=>[inv.getBoundingClientRect().top+scrollY+invPn.offsetTop+(invPn.offsetHeight-innerHeight)/2,document.documentElement.scrollHeight-innerHeight];
+const stops=()=>[...['invite','events'].map(id=>{const e=document.getElementById(id),pn=e.querySelector('.panel');
+ return e.getBoundingClientRect().top+scrollY+pn.offsetTop+(pn.offsetHeight-innerHeight)/2}),document.documentElement.scrollHeight-innerHeight];
 const glide=y=>lenis?lenis.scrollTo(y,{duration:2.4,easing:t=>-(Math.cos(Math.PI*t)-1)/2}):scrollTo({top:y,behavior:reduce?'auto':'smooth'});
 const next=()=>{const y=stops().find(v=>v>scrollY+innerHeight*.15);if(y==null)return;glide(y);autoT=setTimeout(next,HOLD+2400)};
 let lastIn=0;const plan=d=>{lastIn=Date.now();clearTimeout(autoT);autoT=setTimeout(next,d)};
@@ -219,9 +226,10 @@ $('#book').addEventListener('click',()=>{plan(HOLD+1600);lastIn=0});
 const bless=()=>{rain(70);$('#invHint').textContent='Tap again for more!'};
 $('#inv').addEventListener('click',bless);$('#inv').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();bless()}});
 
-// calendar entry for the reception (7 PM IST = 13:30 UTC)
-const details='Reception of Sukanta & Asmita\nEgiye Cholo Sangha Club, Melarmath, Agartala\n23 February, 7 PM onwards';
-$('#cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Sukanta & Asmita\'s Reception')+'&dates=20270223T133000Z/20270223T173000Z&location='+encodeURIComponent('Egiye Cholo Sangha Club, Melarmath, Agartala, Tripura')+'&details='+encodeURIComponent(details);
+// calendar entries (IST = UTC+5:30)
+const gcal=(title,dates,loc,det)=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+dates+'&location='+encodeURIComponent(loc)+'&details='+encodeURIComponent(det);
+$('#calBK').href=gcal('Bhaat Kapor – Sukanta & Asmita','20270218T073000Z/20270218T103000Z','Mangaldhara Resort, Barrackpore, West Bengal','Bhaat Kapor of Sukanta & Asmita\n18 February 2027, 1 PM');
+$('#calRC').href=gcal('Reception – Sukanta & Asmita','20270223T133000Z/20270223T173000Z','Egiye Cholo Sangha Club, Melarmath, Agartala, Tripura','Reception of Sukanta & Asmita\n23 February 2027, 7 PM onwards');
 
 // watch the opening film again
 $('#replay').addEventListener('click',()=>{glide(0);v1.currentTime=0;v1.play().catch(()=>{});rain(30)});
